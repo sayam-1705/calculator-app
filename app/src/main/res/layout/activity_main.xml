@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/iphone_light_bg"
+    tools:context=".MainActivity">
+
+    <ImageView
+        android:id="@+id/kiit_logo"
+        android:layout_width="120dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/screenshot_2026_02_25_103311" />
+
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginBottom="24dp"
+        android:gravity="end"
+        android:text="0"
+        android:textColor="@color/black"
+        android:textSize="90sp"
+        app:layout_constraintBottom_toTopOf="@+id/button_grid"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <GridLayout
+        android:id="@+id/button_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="40dp"
+        android:columnCount="4"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Row 1 -->
+        <Button
+            android:id="@+id/btn_ac"
+            style="@style/IPhoneButtonStyle.LightGray"
+            android:layout_columnWeight="1"
+            android:text="AC" />
+
+        <Button
+            android:id="@+id/btn_plus_minus"
+            style="@style/IPhoneButtonStyle.LightGray"
+            android:layout_columnWeight="1"
+            android:text="+/-" />
+
+        <Button
+            android:id="@+id/btn_percent"
+            style="@style/IPhoneButtonStyle.LightGray"
+            android:layout_columnWeight="1"
+            android:text="%" />
+
+        <Button
+            android:id="@+id/divide_button"
+            style="@style/IPhoneButtonStyle.Orange"
+            android:layout_columnWeight="1"
+            android:text="÷" />
+
+        <!-- Row 2 -->
+        <Button
+            android:id="@+id/btn_7"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="7" />
+
+        <Button
+            android:id="@+id/btn_8"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="8" />
+
+        <Button
+            android:id="@+id/btn_9"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="9" />
+
+        <Button
+            android:id="@+id/multiply_button"
+            style="@style/IPhoneButtonStyle.Orange"
+            android:layout_columnWeight="1"
+            android:text="×" />
+
+        <!-- Row 3 -->
+        <Button
+            android:id="@+id/btn_4"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="4" />
+
+        <Button
+            android:id="@+id/btn_5"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="5" />
+
+        <Button
+            android:id="@+id/btn_6"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="6" />
+
+        <Button
+            android:id="@+id/subtract_button"
+            style="@style/IPhoneButtonStyle.Orange"
+            android:layout_columnWeight="1"
+            android:text="-" />
+
+        <!-- Row 4 -->
+        <Button
+            android:id="@+id/btn_1"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="1" />
+
+        <Button
+            android:id="@+id/btn_2"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="2" />
+
+        <Button
+            android:id="@+id/btn_3"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="3" />
+
+        <Button
+            android:id="@+id/add_button"
+            style="@style/IPhoneButtonStyle.Orange"
+            android:layout_columnWeight="1"
+            android:text="+" />
+
+        <!-- Row 5 -->
+        <Button
+            android:id="@+id/btn_0"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_width="0dp"
+            android:layout_columnSpan="2"
+            android:layout_columnWeight="2"
+            android:background="@drawable/button_0_background"
+            android:text="0" />
+
+        <Button
+            android:id="@+id/btn_dot"
+            style="@style/IPhoneButtonStyle.DarkGray"
+            android:layout_columnWeight="1"
+            android:text="." />
+
+        <Button
+            android:id="@+id/btn_equals"
+            style="@style/IPhoneButtonStyle.Orange"
+            android:layout_columnWeight="1"
+            android:text="=" />
+
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
