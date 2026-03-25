@@ -7,10 +7,10 @@
     <style name="Theme.HelloWorld" parent="Base.Theme.HelloWorld" />
 
     <style name="IPhoneButtonStyle" parent="Widget.Material3.Button">
-        <item name="android:layout_width">80dp</item>
-        <item name="android:layout_height">80dp</item>
-        <item name="android:layout_margin">6dp</item>
-        <item name="android:textSize">30sp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:textSize">24sp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:padding">0dp</item>

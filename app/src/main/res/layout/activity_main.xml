@@ -10,162 +10,269 @@
 
     <ImageView
         android:id="@+id/kiit_logo"
-        android:layout_width="120dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="16dp"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintDimensionRatio="H,120:50"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.3"
         app:srcCompat="@drawable/screenshot_2026_02_25_103311" />
 
     <TextView
         android:id="@+id/result"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginBottom="24dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="16dp"
         android:gravity="end"
+        android:maxLines="1"
         android:text="0"
         android:textColor="@color/black"
-        android:textSize="90sp"
-        app:layout_constraintBottom_toTopOf="@+id/button_grid"
+        android:textSize="80sp"
+        app:autoSizeMaxTextSize="90sp"
+        app:autoSizeMinTextSize="40sp"
+        app:autoSizeStepGranularity="2sp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_keypad"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <GridLayout
-        android:id="@+id/button_grid"
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_keypad"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="40dp"
-        android:columnCount="4"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.4" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/keypad"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/guideline_keypad">
 
         <!-- Row 1 -->
         <Button
             android:id="@+id/btn_ac"
             style="@style/IPhoneButtonStyle.LightGray"
-            android:layout_columnWeight="1"
-            android:text="AC" />
+            android:text="AC"
+            app:layout_constraintBottom_toTopOf="@+id/btn_7"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toStartOf="@+id/btn_plus_minus"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_plus_minus"
             style="@style/IPhoneButtonStyle.LightGray"
-            android:layout_columnWeight="1"
-            android:text="+/-" />
+            android:text="+/-"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_ac"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toStartOf="@+id/btn_percent"
+            app:layout_constraintStart_toEndOf="@+id/btn_ac"
+            app:layout_constraintTop_toTopOf="@+id/btn_ac"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_percent"
             style="@style/IPhoneButtonStyle.LightGray"
-            android:layout_columnWeight="1"
-            android:text="%" />
+            android:text="%"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_ac"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toStartOf="@+id/divide_button"
+            app:layout_constraintStart_toEndOf="@+id/btn_plus_minus"
+            app:layout_constraintTop_toTopOf="@+id/btn_ac"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/divide_button"
             style="@style/IPhoneButtonStyle.Orange"
-            android:layout_columnWeight="1"
-            android:text="÷" />
+            android:text="÷"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_ac"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btn_percent"
+            app:layout_constraintTop_toTopOf="@+id/btn_ac"
+            app:layout_constraintWidth_percent="0.22" />
 
         <!-- Row 2 -->
         <Button
             android:id="@+id/btn_7"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="7" />
+            android:text="7"
+            app:layout_constraintBottom_toTopOf="@+id/btn_4"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_ac"
+            app:layout_constraintStart_toStartOf="@+id/btn_ac"
+            app:layout_constraintTop_toBottomOf="@+id/btn_ac"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_8"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="8" />
+            android:text="8"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_7"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_plus_minus"
+            app:layout_constraintStart_toStartOf="@+id/btn_plus_minus"
+            app:layout_constraintTop_toTopOf="@+id/btn_7"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_9"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="9" />
+            android:text="9"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_7"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_percent"
+            app:layout_constraintStart_toStartOf="@+id/btn_percent"
+            app:layout_constraintTop_toTopOf="@+id/btn_7"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/multiply_button"
             style="@style/IPhoneButtonStyle.Orange"
-            android:layout_columnWeight="1"
-            android:text="×" />
+            android:text="×"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_7"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/divide_button"
+            app:layout_constraintStart_toStartOf="@+id/divide_button"
+            app:layout_constraintTop_toTopOf="@+id/btn_7"
+            app:layout_constraintWidth_percent="0.22" />
 
         <!-- Row 3 -->
         <Button
             android:id="@+id/btn_4"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="4" />
+            android:text="4"
+            app:layout_constraintBottom_toTopOf="@+id/btn_1"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_7"
+            app:layout_constraintStart_toStartOf="@+id/btn_7"
+            app:layout_constraintTop_toBottomOf="@+id/btn_7"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_5"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="5" />
+            android:text="5"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_4"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_8"
+            app:layout_constraintStart_toStartOf="@+id/btn_8"
+            app:layout_constraintTop_toTopOf="@+id/btn_4"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_6"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="6" />
+            android:text="6"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_4"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_9"
+            app:layout_constraintStart_toStartOf="@+id/btn_9"
+            app:layout_constraintTop_toTopOf="@+id/btn_4"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/subtract_button"
             style="@style/IPhoneButtonStyle.Orange"
-            android:layout_columnWeight="1"
-            android:text="-" />
+            android:text="-"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_4"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/multiply_button"
+            app:layout_constraintStart_toStartOf="@+id/multiply_button"
+            app:layout_constraintTop_toTopOf="@+id/btn_4"
+            app:layout_constraintWidth_percent="0.22" />
 
         <!-- Row 4 -->
         <Button
             android:id="@+id/btn_1"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="1" />
+            android:text="1"
+            app:layout_constraintBottom_toTopOf="@+id/btn_0"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_4"
+            app:layout_constraintStart_toStartOf="@+id/btn_4"
+            app:layout_constraintTop_toBottomOf="@+id/btn_4"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_2"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="2" />
+            android:text="2"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_1"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_5"
+            app:layout_constraintStart_toStartOf="@+id/btn_5"
+            app:layout_constraintTop_toTopOf="@+id/btn_1"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_3"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="3" />
+            android:text="3"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_1"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_6"
+            app:layout_constraintStart_toStartOf="@+id/btn_6"
+            app:layout_constraintTop_toTopOf="@+id/btn_1"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/add_button"
             style="@style/IPhoneButtonStyle.Orange"
-            android:layout_columnWeight="1"
-            android:text="+" />
+            android:text="+"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_1"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/subtract_button"
+            app:layout_constraintStart_toStartOf="@+id/subtract_button"
+            app:layout_constraintTop_toTopOf="@+id/btn_1"
+            app:layout_constraintWidth_percent="0.22" />
 
         <!-- Row 5 -->
         <Button
             android:id="@+id/btn_0"
             style="@style/IPhoneButtonStyle.DarkGray"
             android:layout_width="0dp"
-            android:layout_columnSpan="2"
-            android:layout_columnWeight="2"
             android:background="@drawable/button_0_background"
-            android:text="0" />
+            android:gravity="start|center_vertical"
+            android:paddingStart="32dp"
+            android:text="0"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/btn_2"
+            app:layout_constraintStart_toStartOf="@+id/btn_1"
+            app:layout_constraintTop_toBottomOf="@+id/btn_1" />
 
         <Button
             android:id="@+id/btn_dot"
             style="@style/IPhoneButtonStyle.DarkGray"
-            android:layout_columnWeight="1"
-            android:text="." />
+            android:text="."
+            app:layout_constraintBottom_toBottomOf="@+id/btn_0"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/btn_3"
+            app:layout_constraintStart_toStartOf="@+id/btn_3"
+            app:layout_constraintTop_toTopOf="@+id/btn_0"
+            app:layout_constraintWidth_percent="0.22" />
 
         <Button
             android:id="@+id/btn_equals"
             style="@style/IPhoneButtonStyle.Orange"
-            android:layout_columnWeight="1"
-            android:text="=" />
+            android:text="="
+            app:layout_constraintBottom_toBottomOf="@+id/btn_0"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="@+id/add_button"
+            app:layout_constraintStart_toStartOf="@+id/add_button"
+            app:layout_constraintTop_toTopOf="@+id/btn_0"
+            app:layout_constraintWidth_percent="0.22" />
 
-    </GridLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
